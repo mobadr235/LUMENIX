@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINEX - NASA Space Apps</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: black;
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #111;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: gold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ccc;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: gold;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: gold;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      background: transparent;
+      border: 2px solid gold;
+      color: gold;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: gold;
+      color: black;
+    }
+
+    /* ====== SECTIONS ====== */
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      color: gold;
+      text-align: center;
+    }
+
+    /* ABOUT - لتحريك النص والصورة جنبًا إلى جنب */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 250px;
+      color: #ccc;
+    }
+    
+    .about-image {
+        flex: 1;
+        min-width: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .about-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+
+
+    /* METHOD */
+    /* التغليف الجديد لتمكين وضع الصورة والخطوات جنبًا إلى جنب */
+    #method .content-wrapper {
+      display: flex;
+      flex-wrap: wrap; 
+      gap: 30px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    
+    /* للخطوات */
+    .steps {
+      flex: 2; /* تأخذ مساحة أكبر */
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      min-width: 300px;
+      max-width: 700px;
+    }
+
+    .step {
+      border: 1px solid gold;
+      background: rgba(255, 215, 0, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      width: 100%;
+      text-align: left;
+      transition: 0.3s;
+      color: #ccc;
+    }
+
+    .step:hover {
+      background: rgba(255, 215, 0, 0.2);
+    }
+
+    /* لصورة المنهجية */
+    .method-image {
+      flex: 1; 
+      min-width: 250px;
+      max-width: 350px;
+      text-align: center;
+    }
+    
+    .method-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+
+    /* RESULTS */
+    .results {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .result-box {
+      width: 250px;
+      height: 150px;
+      border: 1px solid gold;
+      border-radius: 12px;
+      background: rgba(255, 215, 0, 0.05);
+    }
+
+    /* TEAM */
+    .team {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .member {
+      text-align: center;
+      width: 150px; /* يمكن تعديل عرض كل عضو */
+    }
+
+    /* تم تعديل هذا الجزء للصور بدلاً من الدوائر */
+    .member img {
+      width: 100px; /* حجم الصورة الدائرية */
+      height: 100px; /* حجم الصورة الدائرية */
+      border-radius: 50%; /* لجعل الصورة دائرية */
+      border: 2px solid gold;
+      margin: auto;
+      margin-bottom: 10px;
+      object-fit: cover; /* لضمان تغطية الصورة للمساحة المحددة دون تشوه */
+    }
+
+    .member p {
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      color: #aaa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">HUNTING FOR EXOPLANETS</div>
+    <ul>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#method">METHOD</a></li>
+      <li><a href="#results">RESULTS</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>EXPLORING BEYOND OUR SOLAR SYSTEM</h1>
+    <button>EXPLORE PROJECT</button>
+  </section>
+
+  <section id="about">
+    <h2>ABOUT THE PROJECT</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>
+          The search for exoplanets is crucial for understanding planetary systems beyond our own. However, the data collected by missions like kepler \ K2  is noisy and contains many false positives, making accurate classification a challenge.
+
+The problem is: How can we use AI to effectively separate true exoplanet signals from astrophysical or instrumental false positives?
+
+This is significant because misclassification can waste observational resources and delay scientific discovery. A robust AI solution will streamline candidate validation, enabling scientists to focus on the most promising signals.
+        </p>
+        <p>
+          <strong>The problem is:</strong> How can we use AI to effectively separate true exoplanet signals 
+          from astrophysical or instrumental false positives?
+        </p>
+        <p>
+          This is significant because misclassification can waste observational resources and delay scientific discovery. 
+          A robust AI solution will streamline candidate validation, enabling scientists to focus on the most promising signals.
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="1000160438.jpg" alt="Eyes on Exoplanets project image">
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>METHOD</h2>
+    <div class="content-wrapper">
+      <div class="steps">
+        <div class="step">
+          <strong>1. Data Preparation:</strong><br>
+          • Import Kepler \ K2  Objects of Interest dataset..<br>
+          • Clean missing values, normalize features.<br>
+          • Address imbalance via SMOTE/oversampling.
+        </div>
+        <div class="step">
+          <strong>2. Machine Learning Model:</strong><br>
+          • Train XGBoost with optimized hyperparameters.<br>
+          • Evaluate feature importance.
+        </div>
+        <div class="step">
+          <strong>3. Deep Learning Model:</strong><br>
+          • Design CNN for light curves.<br>
+          • Train and validate using GPU acceleration.
+        </div>
+        <div class="step">
+          <strong>4. Evaluation:</strong><br>
+          • Metrics: ROC-AUC, PR-AUC, Accuracy, Recall, Precision, F1.<br>
+          • Threshold tuning for best balance between Recall (detecting planets) and controlling False Positives.
+        </div>
+        <div class="step">
+          <strong>5. Comparison & Integration:</strong><br>
+          • Compare ML vs DL.<br>
+          • Explore ensemble methods if beneficial.
+        </div>
+      </div>
+      <div class="method-image">
+        <img src="1000160442.jpg" alt="Project Workflow Steps Infographic">
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>RESULTS</h2>
+    <div class="results">
+      <div class="result-box"></div>
+      <div class="result-box"></div>
+      <div class="result-box"></div>
+    </div>
+  </section>
+  <section>
+    <h2>THE TEAM</h2>
+    <div class="team">
+      <div class="member">
+        <img src="tasneem.jpg" alt="Tasneem Abdallah"> 
+        <strong>Tasneem Abdallah</strong>
+        <p>Team Leader</p>
+      </div>
+      <div class="member">
+        <img src="mariam.jpg" alt="Mariam Tawfik">
+        <strong>Mariam Tawfik</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="menna.jpg" alt="Menna Emam">
+        <strong>Menna Emam</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="mostafa.jpg" alt="Mostafa Sameh">
+        <strong>Mostafa Sameh</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="mohamed.jpg" alt="Mohamed Yasser">
+        <strong>Mohamed Yasser</strong>
+        <p>Member</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="contact">
+    <h2>CONTACT</h2>
+    <p>Email: <a href="mailto:tasneemabdallah888@gmail.com">tasneemabdallah888@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 LUMINEX Team - NASA Space Apps</p>
+  </footer>
+</body>
+</html>
